@@ -65,32 +65,39 @@ if (statusFilter !== "All") {
             <th>Action</th>
           </tr>
         </thead>
-        <tbody>
-          {filteredAppointments.map((appointment, index) => (
-            <tr key={index}>
-              <td>{appointment.name}</td>
-              <td>{appointment.date}</td>
-              <td>{appointment.time}</td>
-              <td>{appointment.reason}</td>
-              {filteredAppointments.length === 0 && (
-             <tr>
-             <td colSpan="6" className="no-data"> No appointments found. </td>
-         </tr>
-        )}
+      <tbody>
+  {filteredAppointments.length === 0 ? (
+    <tr>
+      <td colSpan="6" className="no-data">
+        No appointments found.
+      </td>
+    </tr>
+  ) : (
+    filteredAppointments.map((appointment) => {
+      const originalIndex = appointments.indexOf(appointment);
+      return (
+        <tr key={originalIndex}>
+          <td>{appointment.name}</td>
+          <td>{appointment.date}</td>
+          <td>{appointment.time}</td>
+          <td>{appointment.reason}</td>
 
-              <td>
-                <select value={appointment.status} onChange={(e) => updateStatus(index, e.target.value) } >
-                  <option>Pending</option>
-                  <option>Confirmed</option>
-                  <option>Completed</option>
-                </select>
-              </td>
-              <td>
-                <button onClick={() => deleteAppointment(index)}> Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
+          <td>
+            <select value={appointment.status} onChange={(e) => updateStatus(originalIndex, e.target.value)} >
+              <option>Pending</option>
+              <option>Confirmed</option>
+              <option>Completed</option>
+            </select>
+          </td>
+
+          <td>
+            <button onClick={() => deleteAppointment(originalIndex)}> Delete</button>
+          </td>
+        </tr>
+      );
+    })
+  )}
+</tbody>
       </table>
     </div>
   );

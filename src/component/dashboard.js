@@ -18,7 +18,7 @@ function Dashboard() {
   return (
     <div className="dashboard">
       <h2>Welcome Back, Receptionist!</h2>
-      <p>Here is your hospital overview.</p>
+      <p>Here's an overview of your hospital appointments.</p>
       <div className="stats-container">
         <div className="stat-card">
           <h3>Total Appointments</h3>
