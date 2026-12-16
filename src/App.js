@@ -1,23 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Sidebar from "./component/sidebar";
+import Navbar from "./component/navbar";
+import Dashboard from "./component/dashboard";
+import Register from "./component/register";
+import Appointment from "./component/appointment";
+import BookAppointment from "./component/book appointment";
+import "./App.css";
+
 
 function App() {
+  const [page, setPage] = useState("Dashboard");
+
+  let displayPage;
+  if (page === "Dashboard") {
+    displayPage = <Dashboard />;
+  } else if (page === "Register") {
+    displayPage = <Register />;
+  }else if (page === "Appointment") {
+  displayPage = <Appointment />;
+}else if (page === "BookAppointment") {
+  displayPage = < BookAppointment />;
+}
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app">
+      <Sidebar setPage={setPage} />
+      <div className="main-content">
+        <Navbar />
+        {displayPage}
+      </div>
     </div>
   );
 }
