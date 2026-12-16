@@ -5,10 +5,11 @@ function Dashboard() {
   const [appointments, setAppointments] = useState([]);
 
   useEffect(() => {
-    let savedAppointments =
-      JSON.parse(localStorage.getItem("appointments")) || [];
-    setAppointments(savedAppointments);
-  });
+  let savedAppointments =
+    JSON.parse(localStorage.getItem("appointments")) || [];
+
+  setAppointments(savedAppointments);
+}, []);
 
   let total = appointments.length;
   let pending = appointments.filter((appointment) => appointment.status === "Pending").length;
